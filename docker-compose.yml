@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: db
+    env_file: ".env"
+    volumes:
+      - ./data/database:/var/lib/postgresql
+
+  api:
+    build: .
+    command: uv run sanic server --host=0.0.0.0
+    container_name: api
+    env_file: ".env"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db

@@ -1,0 +1,25 @@
+[project]
+name = "payments-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.19.0",
+    "asyncpg>=0.31.0",
+    "bcrypt>=5.0.0",
+    "pydantic[email]>=2.13.4",
+    "pyjwt>=2.13.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "python-dotenv>=1.2.2",
+    "sanic-ext>=25.12.0",
+    "sanic-testing>=24.6.0",
+    "sqlalchemy>=2.0.51",
+]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
